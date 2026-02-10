@@ -2,13 +2,15 @@ import requests
 import os
 import pandas as pd
 from dotenv import load_dotenv
+import smtplib
+from email.message import EmailMessage
 
 load_dotenv()
 
 # TeamCity server details
 TEAMCITY_URL = os.getenv("TEAMCITY_URL", "http://localhost:8111")
 
-# 🔹 Single output file (no template)
+# 🔹 Single output file
 OUTPUT_FILE = "weekly_status.xlsx"
 
 def get_auth():
@@ -86,6 +88,43 @@ def fetch_last_build_status(build_type_id):
             return "Success"
     return ""
 
+# 🔹 NEW FUNCTION — send email with weekly report
+def send_weekly_report_email():
+    smtp_server = os.getenv("EMAIL_SMTP_SERVER", "smtp.gmail.com")
+    smtp_port = int(os.getenv("EMAIL_SMTP_PORT", 587))
+    sender_email = os.getenv("EMAIL_SENDER")
+    sender_password = os.getenv("EMAIL_PASSWORD")
+    recipients = os.getenv("EMAIL_RECIPIENTS", "").split(",")  # comma-separated in .env
+
+    if not os.path.exists(OUTPUT_FILE):
+        print(f"Attachment not found: {OUTPUT_FILE}")
+        return
+
+    msg = EmailMessage()
+    msg["From"] = sender_email
+    msg["To"] = ", ".join(recipients)
+    msg["Subject"] = "TeamCity Weekly Build Report"
+    msg.set_content("Please find attached the weekly TeamCity build report.")
+
+    with open(OUTPUT_FILE, "rb") as f:
+        file_data = f.read()
+        file_name = os.path.basename(OUTPUT_FILE)
+    msg.add_attachment(
+        file_data,
+        maintype="application",
+        subtype="vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=file_name
+    )
+
+    try:
+        with smtplib.SMTP(smtp_server, smtp_port) as server:
+            server.starttls()
+            server.login(sender_email, sender_password)
+            server.send_message(msg)
+        print(f"Email sent successfully to {recipients}")
+    except Exception as e:
+        print(f"Failed to send email: {e}")
+
 def main():
     try:
         print("Fetching projects...")
@@ -131,10 +170,11 @@ def main():
         columns = ["Project", "Build", "Build_Status"] + sorted(all_step_names)
         df = df[columns]
 
-        # 🔹 First run → creates file
-        # 🔹 Subsequent runs → updates file
         df.to_excel(OUTPUT_FILE, index=False)
         print(f"Weekly report generated/updated: {OUTPUT_FILE}")
+
+        # 🔹 Send the report via email
+        send_weekly_report_email()
 
     except Exception as e:
         print(f"Error: {str(e)}")
