@@ -16,7 +16,7 @@ OUTPUT_FILE = "weekly_status.xlsx"
 def get_auth():
     token = os.getenv("TEAMCITY_TOKEN")
     if token:
-        return {"Authorization": f"Bearer {token}"}
+        return (token, "")
     username = os.getenv("TEAMCITY_USERNAME")
     password = os.getenv("TEAMCITY_PASSWORD")
     if username and password:
@@ -24,11 +24,8 @@ def get_auth():
     return None
 
 def get_headers():
-    headers = {"Accept": "application/json"}
-    auth = get_auth()
-    if isinstance(auth, dict):
-        headers.update(auth)
-    return headers
+    return {"Accept": "application/json"}
+
 
 def fetch_projects():
     url = f"{TEAMCITY_URL}/app/rest/projects"
