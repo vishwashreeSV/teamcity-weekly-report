@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# Excel outputs
+weekly_status.xlsx
+*.xlsx
+
+# OS files
+.DS_Store
+Thumbs.db
