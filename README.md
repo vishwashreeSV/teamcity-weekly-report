@@ -1,29 +1,69 @@
-# README #
+Overview
+•	This project automatically:
+•	Fetches all TeamCity projects and build configurations
+•	Retrieves build steps dynamically
+•	Gets the latest build status
+•	Generates an Excel weekly report
+•	Emails the report to configured recipients
+•	Runs automatically via TeamCity scheduler
+•	Stores demo video using Git LFS
+•	This is a fully automated CI reporting pipeline.
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Architecture
 
-### What is this repository for? ###
+Bitbucket Repo
+    ⬇
+TeamCity Build Configuration
+    ⬇
+Python Script
+    ⬇
+TeamCity REST API
+    ⬇
+Excel Report Generation
+    ⬇
+Email Notification
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+Features
 
-### How do I get set up? ###
+Dynamic Build Step Detection
+•	Automatically creates Excel columns based on build step names.
+•	If a new build step is added in TeamCity → column appears automatically.
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+Last Build Status Detection
+•	Fetches the most recent build.
+•	Marks:
+        Success → if last build was successful
+        Bank → otherwise
 
-### Contribution guidelines ###
+Self-Exclusion Logic
+•	Weekly report project excludes itself from report.
 
-* Writing tests
-* Code review
-* Other guidelines
+Token-Based Authentication
+•	Uses TeamCity Personal Access Token
+•	Secure environment-based configuration
 
-### Who do I talk to? ###
+Email Integration
+•	Sends Excel report as attachment
+•	Uses SMTP (Gmail supported)
 
-* Repo owner or admin
-* Other community or team contact
+CI Automated Execution
+•	Configured in TeamCity as scheduled build
+•	The build is configured to run weekly
+•	No manual execution required
+
+
+🎥 Demo Video
+The project demo video is stored using Git LFS.
+Why Git LFS?
+•	Large files are not stored directly in Git history
+•	Keeps repository lightweight
+•	Professional repository management
+•	Tracked via:
+        git lfs track "*.mp4"
+
+Outcome
+Fully automated weekly reporting pipeline integrated into CI/CD workflow.
+No manual Excel updates.
+No manual email sending.
+No human intervention.
+
