@@ -51,19 +51,13 @@ CI Automated Execution
 •	The build is configured to run weekly
 •	No manual execution required
 
-
-🎥 Demo Video
-The project demo video is stored using Git LFS.
-Why Git LFS?
-•	Large files are not stored directly in Git history
-•	Keeps repository lightweight
-•	Professional repository management
-•	Tracked via:
-        git lfs track "*.mp4"
-
 Outcome
+
 Fully automated weekly reporting pipeline integrated into CI/CD workflow.
 No manual Excel updates.
 No manual email sending.
 No human intervention.
+weekly_status.xlsx report in inbox
 
+
+Demo video link: https://drive.google.com/file/d/1yDu_BEm3xWu9MiTG2wR9O2fgxSmAF0Uk/view?usp=sharing
