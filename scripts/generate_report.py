@@ -88,7 +88,6 @@ def fetch_build_steps(build_type_id):
         return []
 
 
-# 🔹 ADDED FUNCTION — untouched logic
 def fetch_last_build_status(build_type_id):
     url = (
         f"{TEAMCITY_URL}/app/rest/builds"
@@ -109,7 +108,6 @@ def fetch_last_build_status(build_type_id):
     return ""
 
 
-# 🔹 NEW FUNCTION — send email with weekly report
 def send_weekly_report_email():
     smtp_server = os.getenv("EMAIL_SMTP_SERVER", "smtp.gmail.com")
     smtp_port = int(os.getenv("EMAIL_SMTP_PORT", 587))
@@ -152,8 +150,10 @@ def main():
     try:
         print("Fetching projects...")
 
-        # Optional debug (remove after testing)
         print("Token present:", os.getenv("TEAMCITY_TOKEN") is not None)
+
+        # 🔹 Automatically detect current TeamCity project
+        current_project_id = os.getenv("TEAMCITY_PROJECT_ID")
 
         projects = fetch_projects()
 
@@ -161,6 +161,12 @@ def main():
         all_step_names = set()
 
         for project in projects:
+
+            # 🔹 NEW: Skip current report project
+            if current_project_id and project["id"] == current_project_id:
+                print(f"Skipping current project: {project['name']}")
+                continue
+
             project_name = project["name"]
             project_id = project["id"]
 
