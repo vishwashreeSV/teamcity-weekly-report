@@ -24,7 +24,12 @@ def get_auth():
     return None
 
 def get_headers():
-    return {"Accept": "application/json"}
+    headers = {"Accept": "application/json"}
+    token = os.getenv("TEAMCITY_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
 
 
 def fetch_projects():
