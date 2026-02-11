@@ -13,63 +13,80 @@ TEAMCITY_URL = os.getenv("TEAMCITY_URL", "http://localhost:8111")
 # 🔹 Single output file
 OUTPUT_FILE = "weekly_status.xlsx"
 
+
 def get_auth():
+    """
+    Use Basic auth only if TOKEN is NOT set.
+    """
     token = os.getenv("TEAMCITY_TOKEN")
     if token:
-        return (token, "")
+        return None  # IMPORTANT: Do NOT use auth when token exists
+
     username = os.getenv("TEAMCITY_USERNAME")
     password = os.getenv("TEAMCITY_PASSWORD")
     if username and password:
         return (username, password)
+
     return None
 
+
 def get_headers():
+    """
+    Always attach Bearer header if token exists.
+    """
     headers = {"Accept": "application/json"}
+
     token = os.getenv("TEAMCITY_TOKEN")
     if token:
-        headers["Authorization"] = f"Bearer {token}"
-    return headers
+        headers["Authorization"] = f"Bearer {token.strip()}"
 
+    return headers
 
 
 def fetch_projects():
     url = f"{TEAMCITY_URL}/app/rest/projects"
     response = requests.get(
         url,
-        auth=get_auth() if not isinstance(get_auth(), dict) else None,
+        auth=get_auth(),
         headers=get_headers()
     )
+
     if response.status_code == 200:
         return response.json().get("project", [])
     else:
         raise Exception(f"Failed to fetch projects: {response.status_code} - {response.text}")
 
+
 def fetch_build_types(project_id):
     url = f"{TEAMCITY_URL}/app/rest/buildTypes?locator=project:{project_id}"
     response = requests.get(
         url,
-        auth=get_auth() if not isinstance(get_auth(), dict) else None,
+        auth=get_auth(),
         headers=get_headers()
     )
+
     if response.status_code == 200:
         return response.json().get("buildType", [])
     else:
         print(f"Failed to fetch build types for {project_id}")
         return []
 
+
 def fetch_build_steps(build_type_id):
     url = f"{TEAMCITY_URL}/app/rest/buildTypes/{build_type_id}/steps"
     response = requests.get(
         url,
-        auth=get_auth() if not isinstance(get_auth(), dict) else None,
+        auth=get_auth(),
         headers=get_headers()
     )
+
     if response.status_code == 200:
         steps = response.json().get("step", [])
         return [step.get("name", "") for step in steps]
     else:
         print(f"Failed to fetch steps for {build_type_id}")
         return []
+
 
 # 🔹 ADDED FUNCTION — untouched logic
 def fetch_last_build_status(build_type_id):
@@ -80,7 +97,7 @@ def fetch_last_build_status(build_type_id):
 
     response = requests.get(
         url,
-        auth=get_auth() if not isinstance(get_auth(), dict) else None,
+        auth=get_auth(),
         headers=get_headers()
     )
 
@@ -88,7 +105,9 @@ def fetch_last_build_status(build_type_id):
         builds = response.json().get("build", [])
         if builds and builds[0].get("status") == "SUCCESS":
             return "Success"
+
     return ""
+
 
 # 🔹 NEW FUNCTION — send email with weekly report
 def send_weekly_report_email():
@@ -96,7 +115,7 @@ def send_weekly_report_email():
     smtp_port = int(os.getenv("EMAIL_SMTP_PORT", 587))
     sender_email = os.getenv("EMAIL_SENDER")
     sender_password = os.getenv("EMAIL_PASSWORD")
-    recipients = os.getenv("EMAIL_RECIPIENTS", "").split(",")  # comma-separated in .env
+    recipients = os.getenv("EMAIL_RECIPIENTS", "").split(",")
 
     if not os.path.exists(OUTPUT_FILE):
         print(f"Attachment not found: {OUTPUT_FILE}")
@@ -111,6 +130,7 @@ def send_weekly_report_email():
     with open(OUTPUT_FILE, "rb") as f:
         file_data = f.read()
         file_name = os.path.basename(OUTPUT_FILE)
+
     msg.add_attachment(
         file_data,
         maintype="application",
@@ -127,9 +147,14 @@ def send_weekly_report_email():
     except Exception as e:
         print(f"Failed to send email: {e}")
 
+
 def main():
     try:
         print("Fetching projects...")
+
+        # Optional debug (remove after testing)
+        print("Token present:", os.getenv("TEAMCITY_TOKEN") is not None)
+
         projects = fetch_projects()
 
         all_data = []
@@ -175,11 +200,11 @@ def main():
         df.to_excel(OUTPUT_FILE, index=False)
         print(f"Weekly report generated/updated: {OUTPUT_FILE}")
 
-        # 🔹 Send the report via email
         send_weekly_report_email()
 
     except Exception as e:
         print(f"Error: {str(e)}")
+
 
 if __name__ == "__main__":
     main()
