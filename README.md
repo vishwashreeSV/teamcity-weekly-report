@@ -45,8 +45,7 @@ Excel Report Generation
 Email Notification  
 
 
-
-Features
+Features  
 
 
 Dynamic Build Step Detection  
@@ -57,6 +56,7 @@ Dynamic Build Step Detection
 
 
 Last Build Status Detection  
+  
 
 •	Fetches the most recent build.  
 
@@ -66,34 +66,31 @@ Last Build Status Detection
 
         Bank → otherwise  
 
- 
 
 Self-Exclusion Logic  
+  
 
 •	Weekly report project excludes itself from report.  
 
 
-
 Token-Based Authentication  
-
+  
 
 •	Uses TeamCity Personal Access Token  
 
 •	Secure environment-based configuration  
 
 
-
 Email Integration  
-
+  
 
 •	Sends Excel report as attachment  
 
 •	Uses SMTP (Gmail supported)  
 
 
-
 CI Automated Execution  
-
+  
 
 •	Configured in TeamCity as scheduled build  
 
@@ -102,9 +99,8 @@ CI Automated Execution
 •	No manual execution required  
 
 
-
-Outcome
-
+Outcome  
+  
 
 Fully automated weekly reporting pipeline integrated into CI/CD workflow.  
 
@@ -115,6 +111,5 @@ No manual email sending.
 No human intervention.  
 
 weekly_status.xlsx report in inbox
-
 
 Demo video link: https://drive.google.com/file/d/1yDu_BEm3xWu9MiTG2wR9O2fgxSmAF0Uk/view?usp=sharing
