@@ -1,22 +1,22 @@
 Overview  
 
-•	This project automatically:  
+    •	This project automatically:  
 
-•	Fetches all TeamCity projects and build configurations  
+    •	Fetches all TeamCity projects and build configurations  
 
-•	Retrieves build steps dynamically  
+    •	Retrieves build steps dynamically  
 
-•	Gets the latest build status  
+    •	Gets the latest build status  
 
-•	Generates an Excel weekly report  
+    •	Generates an Excel weekly report  
 
-•	Emails the report to configured recipients  
+    •	Emails the report to configured recipients  
 
-•	Runs automatically via TeamCity scheduler  
+    •	Runs automatically via TeamCity scheduler  
 
-•	Stores demo video using Git LFS  
+    •	Stores demo video using Git LFS  
 
-•	This is a fully automated CI reporting pipeline.  
+    •	This is a fully automated CI reporting pipeline.  
 
 
 
@@ -50,66 +50,66 @@ Features
 
 Dynamic Build Step Detection  
 
-•	Automatically creates Excel columns based on build step names.  
+    •	Automatically creates Excel columns based on build step names.  
 
-•	If a new build step is added in TeamCity → column appears automatically.  
+    •	If a new build step is added in TeamCity → column appears automatically.  
 
 
 Last Build Status Detection  
   
 
-•	Fetches the most recent build.  
+    •	Fetches the most recent build.  
 
-•	Marks:  
+    •	Marks:  
 
-        Success → if last build was successful  
+            Success → if last build was successful  
 
-        Bank → otherwise  
+            Bank → otherwise  
 
 
 Self-Exclusion Logic  
   
 
-•	Weekly report project excludes itself from report.  
+    •	Weekly report project excludes itself from report.  
 
 
 Token-Based Authentication  
   
 
-•	Uses TeamCity Personal Access Token  
+    •	Uses TeamCity Personal Access Token  
 
-•	Secure environment-based configuration  
+    •	Secure environment-based configuration  
 
 
 Email Integration  
   
 
-•	Sends Excel report as attachment  
+    •	Sends Excel report as attachment  
 
-•	Uses SMTP (Gmail supported)  
+    •	Uses SMTP (Gmail supported)  
 
 
 CI Automated Execution  
   
 
-•	Configured in TeamCity as scheduled build  
+    •	Configured in TeamCity as scheduled build  
 
-•	The build is configured to run weekly  
+    •	The build is configured to run weekly  
 
-•	No manual execution required  
+    •	No manual execution required  
 
 
 Outcome  
   
 
-Fully automated weekly reporting pipeline integrated into CI/CD workflow.  
+    Fully automated weekly reporting pipeline integrated into CI/CD workflow.  
 
-No manual Excel updates.  
+    No manual Excel updates.  
 
-No manual email sending.  
+    No manual email sending.  
 
-No human intervention.  
+    No human intervention.  
 
-weekly_status.xlsx report in inbox
+    weekly_status.xlsx report in inbox
 
 Demo video link: https://drive.google.com/file/d/1yDu_BEm3xWu9MiTG2wR9O2fgxSmAF0Uk/view?usp=sharing
