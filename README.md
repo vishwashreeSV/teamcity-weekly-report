@@ -1,120 +1,88 @@
-Overview  
+📌 Overview
 
-•	This project automatically:  
+This project automatically:
 
-•	Fetches all TeamCity projects and build configurations  
+Fetches all TeamCity projects and build configurations
 
-•	Retrieves build steps dynamically  
+Retrieves build steps dynamically
 
-•	Gets the latest build status  
+Gets the latest build status
 
-•	Generates an Excel weekly report  
+Generates an Excel weekly report
 
-•	Emails the report to configured recipients  
+Emails the report to configured recipients
 
-•	Runs automatically via TeamCity scheduler  
+Runs automatically via TeamCity scheduler
 
-•	Stores demo video using Git LFS  
+Stores demo video using Git LFS
 
-•	This is a fully automated CI reporting pipeline.  
+👉 This is a fully automated CI reporting pipeline.
 
+🏗️ Architecture
 
+Bitbucket Repository
+⬇️
+TeamCity Build Configuration
+⬇️
+Python Script
+⬇️
+TeamCity REST API
+⬇️
+Excel Report Generation
+⬇️
+Email Notification
 
-Architecture  
+⚙️ Features
+🔹 Dynamic Build Step Detection
 
+Automatically creates Excel columns based on build step names
 
-Bitbucket   
+If a new build step is added in TeamCity → column appears automatically
 
-    ⬇  
+🔹 Last Build Status Detection
 
-TeamCity Build Configuration  
+Fetches the most recent build
 
-    ⬇  
+Marks:
 
-Python Script  
+Success → if last build was successful
 
-    ⬇  
+Blank → otherwise
 
-TeamCity REST API  
+🔹 Self-Exclusion Logic
 
-    ⬇  
+Weekly report project excludes itself from report
 
-Excel Report Generation  
+🔹 Token-Based Authentication
 
-    ⬇  
-Email Notification  
+Uses TeamCity Personal Access Token
 
+Secure environment-based configuration
 
+🔹 Email Integration
 
-Features
+Sends Excel report as attachment
 
+Uses SMTP (Gmail supported)
 
-Dynamic Build Step Detection  
+🔹 CI Automated Execution
 
-•	Automatically creates Excel columns based on build step names.  
+Configured in TeamCity as scheduled build
 
-•	If a new build step is added in TeamCity → column appears automatically.  
+Runs automatically every week
 
+No manual execution required
 
-Last Build Status Detection  
+🎯 Outcome
 
-•	Fetches the most recent build.  
+Fully automated weekly reporting pipeline integrated into CI/CD workflow.
 
-•	Marks:  
+✅ No manual Excel updates
+✅ No manual email sending
+✅ No human intervention
 
-        Success → if last build was successful  
+📥 weekly_status.xlsx report delivered directly to inbox
 
-        Bank → otherwise  
+🎥 Demo Video
 
- 
-
-Self-Exclusion Logic  
-
-•	Weekly report project excludes itself from report.  
-
-
-
-Token-Based Authentication  
-
-
-•	Uses TeamCity Personal Access Token  
-
-•	Secure environment-based configuration  
-
-
-
-Email Integration  
-
-
-•	Sends Excel report as attachment  
-
-•	Uses SMTP (Gmail supported)  
-
-
-
-CI Automated Execution  
-
-
-•	Configured in TeamCity as scheduled build  
-
-•	The build is configured to run weekly  
-
-•	No manual execution required  
-
-
-
-Outcome
-
-
-Fully automated weekly reporting pipeline integrated into CI/CD workflow.  
-
-No manual Excel updates.  
-
-No manual email sending.  
-
-No human intervention.  
-
-weekly_status.xlsx report in inbox
-
-
-Demo video link: https://drive.google.com/file/d/1yDu_BEm3xWu9MiTG2wR9O2fgxSmAF0Uk/view?usp=sharing
+https://drive.google.com/file/d/1yDu_BEm3xWu9MiTG2wR9O2fgxSmAF0Uk/view?usp=sharing
