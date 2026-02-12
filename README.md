@@ -19,7 +19,9 @@ Overview
 •	This is a fully automated CI reporting pipeline.  
 
 
-Architecture
+
+Architecture  
+
 
 Bitbucket   
 
@@ -40,10 +42,12 @@ TeamCity REST API
 Excel Report Generation  
 
     ⬇  
-
 Email Notification  
 
+
+
 Features
+
 
 Dynamic Build Step Detection  
 
@@ -63,26 +67,33 @@ Last Build Status Detection
         Bank → otherwise  
 
  
+
 Self-Exclusion Logic  
 
 •	Weekly report project excludes itself from report.  
 
 
+
 Token-Based Authentication  
+
 
 •	Uses TeamCity Personal Access Token  
 
 •	Secure environment-based configuration  
 
 
+
 Email Integration  
+
 
 •	Sends Excel report as attachment  
 
 •	Uses SMTP (Gmail supported)  
 
 
+
 CI Automated Execution  
+
 
 •	Configured in TeamCity as scheduled build  
 
@@ -91,7 +102,9 @@ CI Automated Execution
 •	No manual execution required  
 
 
+
 Outcome
+
 
 Fully automated weekly reporting pipeline integrated into CI/CD workflow.  
 
