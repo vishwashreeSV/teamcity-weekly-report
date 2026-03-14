@@ -10,7 +10,7 @@ load_dotenv()
 # TeamCity server details
 TEAMCITY_URL = os.getenv("TEAMCITY_URL", "http://localhost:8111")
 
-# 🔹 Single output file
+# Single output file
 OUTPUT_FILE = "weekly_status.xlsx"
 
 
@@ -20,8 +20,7 @@ def get_auth():
     """
     token = os.getenv("TEAMCITY_TOKEN")
     if token:
-        return None  # IMPORTANT: Do NOT use auth when token exists
-
+        return None  # Do NOT use auth when token exists
     username = os.getenv("TEAMCITY_USERNAME")
     password = os.getenv("TEAMCITY_PASSWORD")
     if username and password:
@@ -50,6 +49,9 @@ def fetch_projects():
         auth=get_auth(),
         headers=get_headers()
     )
+    # You can inspect what requests sends:
+    #print("Request Headers Sent:")
+    #print(response.request.headers)
 
     if response.status_code == 200:
         return response.json().get("project", [])
@@ -152,7 +154,7 @@ def main():
 
         print("Token present:", os.getenv("TEAMCITY_TOKEN") is not None)
 
-        # 🔹 Automatically detect current TeamCity project
+        # Automatically detect current TeamCity project
         current_project_id = os.getenv("TEAMCITY_PROJECT_ID")
 
         projects = fetch_projects()
@@ -162,7 +164,7 @@ def main():
 
         for project in projects:
 
-            # 🔹 NEW: Skip current report project
+            # Skip current report project
             if current_project_id and project["id"] == current_project_id:
                 print(f"Skipping current project: {project['name']}")
                 continue
